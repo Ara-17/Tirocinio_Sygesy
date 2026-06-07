@@ -365,7 +365,7 @@ def run_monitoring():
                 if payload:
                     # Creo gli oggetti 'ItemValue', il formato richiesto da Zabbix per ricevere i dati.
                     # Richiede il nome dell'Host in Zabbix, la "Key" dell'Item, e il Valore.
-                    # Oltre al payload JSON invio e ACCENDO l'interruttore (valore 1) per forzare 
+                    # Oltre al payload JSON, invio un segnale di attivazione (valore 1) per innescare l'esecuzione del trigger su Zabbix e lanciare la valutazione del Webhook
                     # Zabbix a eseguire il trigger e lanciare il Webhook per i controlli di Routine.
                     packet = [
                         ItemValue(hostname, 'sygest.ssl_headers', json.dumps(payload)),
@@ -376,7 +376,7 @@ def run_monitoring():
                     result = sender.send(packet)
                     print(f"Dati inviati a Zabbix per {hostname}: {result}")
                     
-                    # Aspetto 2 secondi e SPENGO l'interruttore (valore 0) inviandolo a Zabbix.
+                    # Attendo 2 secondi prima di inviare un segnale di reset (valore 0) per ripristinare lo stato del trigger su Zabbix.
                     # In questo modo i problemi sulla Dashboard tornano "Verdi" e si azzerano
                     # fino alla prossima scansione.
                     time.sleep(2)
